@@ -231,6 +231,7 @@
     font-size:11px; text-transform:none; letter-spacing:0; font-weight:600;
     color:var(--muted); background:var(--sage-pale); padding:2px 7px; border-radius:6px;
   }
+  .chip-group-label{flex:0 0 100%; margin-top:8px; font-size:12px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--heading); opacity:0.85;}
   .chips{display:flex; flex-wrap:wrap; gap:7px;}
   .chip{
     appearance:none; -webkit-appearance:none;
@@ -410,6 +411,7 @@
     <button class="btn btn-ghost" id="btnTheme">🌙 Night Mode</button>
     <button class="btn btn-ghost" id="btnClear">Clear</button>
     <button class="btn btn-secondary" id="btnSurprise">🎲 Surprise Me</button>
+    <button class="btn btn-secondary" id="btnCopyVariations2" style="display:none;">📚 Copy All Variations</button>
     <button class="btn btn-primary" id="btnGenerate">Generate Prompt</button>
   </div>
 </div>
@@ -457,6 +459,7 @@
         <button class="prompt-tab" data-tab="character">Character</button>
         <button class="prompt-tab" data-tab="typography">Typography</button>
         <button class="prompt-tab" data-tab="negative">Negative Prompt</button>
+        <button class="prompt-tab" data-tab="listing">Listing Copy</button>
       </div>
       <div class="variation-bar" id="variationBar">
         <label for="variationCount">Variations:</label>
@@ -569,18 +572,25 @@ const SECTIONS = [
       {id:'designType', label:'Design Type', optional:true, type:'multi', opts:split('T-Shirt Graphic, Hoodie Graphic, Sweatshirt Graphic, Chenille Patch, Sticker, Poster, Flyer, Digital Art Print, Seasonal Character Image, Notebook Cover, Journal Cover, Phone Case, Tumbler Wrap, Water Bottle Wrap, Mug Design, Tote Bag, Laptop Sleeve, Keychain, Pin / Button, Wall Art / Canvas Print, Blanket Design, Onesie / Baby Apparel, Bandana, Banner, Business Card, Invitation, Greeting Card, Coloring Page, Vinyl Decal, Puzzle, Social Media Post, PNG Asset')},
       {id:'numCharacters', label:'Number of Characters', optional:true, type:'multi', opts:split('1 Character, 2 Characters, 3 Characters, Group / Squad')},
       {id:'characterConsistency', label:'Character Consistency', optional:true, type:'multi', opts:split('Consistent Character Across Uses, New Character Each Time, Match Reference Image')},
+      {id:'groupType', label:'Group / Relationship', optional:true, type:'multi', opts:split('Couple, Wedding Couple, Best Friends, Friendsmas Group, Family, Mother + Daughter, Father + Son, Siblings, Sisterhood Group, Squad, Bridal Party, Graduation Group, Coworkers')},
+      {id:'petCompanion', label:'Pet Companion', optional:true, type:'multi', opts:split('Dog, Cat, Cavapoo, Poodle, Yorkie, Maltese, Shih Tzu, Chihuahua, French Bulldog, Bulldog, Pitbull, Golden Retriever, Labrador, German Shepherd, Husky, Corgi, Dachshund, Rottweiler, Tabby Cat, Black Cat, Siamese Cat, Maine Coon, Bunny, Parrot, Horse')},
+      {id:'characterSheet', label:'Character Sheet / Pose Set', optional:true, type:'multi', opts:split('Same Character Different Poses, Same Character Different Expressions, Same Character Different Outfits, Full Character Sheet (Front + Side + Back), Expression Sheet, Pose Sheet, Hand Signs Sheet')},
+      {id:'stickerSheet', label:'Sticker Sheet Style', optional:true, type:'multi', opts:split('Die-Cut White Border Stickers, Kiss-Cut Sticker Sheet, Planner Sticker Sheet (GoodNotes), Single Sticker on Transparent Background, Holographic Sticker Look, Glossy Vinyl Sticker Look')},
+      {id:'sheetCount', label:'Number of Poses / Stickers in a Sheet', optional:true, type:'multi', opts:split('4, 6, 9, 12, 16, 20')},
+      {id:'printSetup', label:'Print-Ready Setup', optional:true, type:'multi', opts:split('DTF Shirt Transfer, Sublimation Print, Sticker Sheet, GoodNotes Digital Sticker, Phone Case, Mug Wrap, Tumbler Wrap, Poster / Wall Art, Chenille Patch, Embroidered Patch, Social Media Post, Flyer')},
     ]
   },
   {
     id:'aesthetic', num:2, title:'Character Aesthetic', desc:'Choose one or several aesthetics.', lockable:true,
     fields:[
-      {id:'characterAesthetic', label:'Character Aesthetic', type:'multi', opts:split('Premium 3D Fashion Doll, Luxury Fashion Doll, Semi-Realistic 3D, Hyper-Realistic 3D, Stylized Beauty Doll, Editorial Fashion Character, Y2K Doll, 1990s Inspired, 2000s Inspired, Urban Streetwear, Luxury Streetwear, Preppy, Girly Glam, Soft Glam, Baddie, Bougie, Sporty, Sneakerhead, Cozy, Alternative, Punk, Goth, Pastel Goth, Cyber, Futuristic, Retro, Vintage, Boho, Cottagecore, Western, Holiday Glam, Beauty Influencer, Fashion Influencer, Entrepreneur, Kreator, Artist, Designer, Teacher, Hairstylist, Nail Artist, Makeup Artist, Nurse, Student, Gamer, Content Creator')},
+      {id:'characterAesthetic', label:'Character Aesthetic', type:'multi', opts:split('Premium 3D Fashion Doll, Luxury Fashion Doll, Semi-Realistic 3D, Hyper-Realistic 3D, Stylized Beauty Doll, Editorial Fashion Character, Y2K Doll, 1990s Inspired, 2000s Inspired, Urban Streetwear, Luxury Streetwear, Preppy, Girly Glam, Soft Glam, Baddie, Bougie, Sporty, Sneakerhead, Cozy, Alternative, Punk, Goth, Pastel Goth, Cyber, Futuristic, Retro, Vintage, Boho, Cottagecore, Western, Holiday Glam, Beauty Influencer, Fashion Influencer, Entrepreneur, Character, Artist, Designer, Teacher, Hairstylist, Nail Artist, Makeup Artist, Nurse, Student, Gamer, Content Creator')},
     ]
   },
   {
     id:'ethnicity', num:3, title:'Ethnicity + Appearance', desc:'Appearance controls are independent from ethnicity.', lockable:true,
     fields:[
       {id:'gender', label:'Gender', type:'multi', opts:split('Female, Male, Girl, Boy')},
+      {id:'ageRange', label:'Age', optional:true, type:'multi', opts:split('Baby, Toddler, Child, Adolescent, Teen, Young Adult, Adult, Mature Adult, Senior, Ageless')},
       {id:'ethnicity', label:'Ethnicity / Cultural Appearance', type:'multi', opts:split('Black / African American, African, Afro-Caribbean, Afro-Latina, Latina, Hispanic, Caucasian, East Asian, South Asian, Southeast Asian, Middle Eastern, Indigenous, Pacific Islander, Mixed Race, Multicultural, Fantasy')},
       {id:'skinTone', label:'Skin Tone', type:'multi', opts:split('Porcelain, Fair, Light, Light Beige, Golden Beige, Olive, Warm Tan, Caramel, Honey Brown, Chestnut, Cocoa, Deep Brown, Mahogany, Espresso, Very Deep')},
       {id:'appearanceNotes', label:'Custom Appearance Notes', optional:true, type:'text', placeholder:'Optional custom appearance details'},
@@ -590,12 +600,13 @@ const SECTIONS = [
     id:'face', num:4, title:'Face + Expression', desc:'Build strong personality and facial detail.', lockable:true,
     fields:[
       {id:'faceShape', label:'Face Shape', type:'multi', opts:split('Round, Oval, Heart, Diamond, Square, Soft Angular, Sculpted, Baby Face, Mature Glam, Full Cheeks, High Cheekbones, Defined Jaw, Doll-Like')},
-      {id:'expression', label:'Expression', type:'multi', opts:split('Neutral, Soft Smile, Big Smile, Laughing, Excited, Confident, Smirking, Unimpressed, Side-Eye, Annoyed, Angry, Disgusted, Shocked, Confused, Skeptical, Sarcastic, Bored, Sleepy, Mischievous, Flirty, Sassy, Serious, Bossy, Playful, Dramatic Eye Roll, Lips Pursed, Raised Eyebrow, Furrowed Brows, Scrunched Nose, Forehead Wrinkles')},
+      {id:'expression', label:'Expression', type:'multi', opts:split('Neutral, Soft Smile, Big Smile, Laughing, Excited, Confident, Smirking, Unimpressed, Side-Eye, Annoyed, Angry, Disgusted, Shocked, Confused, Skeptical, Sarcastic, Bored, Sleepy, Mischievous, Flirty, Sassy, Serious, Bossy, Playful, Dramatic Eye Roll, Lips Pursed, Raised Eyebrow, Furrowed Brows, Scrunched Nose, Forehead Wrinkles, Tongue Out, Licking Lips, Playful Tongue Out, Wink, Kissy Face, Duck Lips, Biting Lip, Puffed Cheeks, Cheeky Grin')},
       {id:'eyeShape', label:'Eye Shape', type:'multi', opts:split('Large Almond, Oversized Doll Eyes, Hooded, Round, Cat Eye, Upturned, Heavy-Lidded, Wide Set')},
       {id:'eyeColor', label:'Eye Color', type:'multi', opts:split('Dark Brown, Chocolate Brown, Honey, Hazel, Amber, Green, Emerald, Gray, Silver Gray, Blue, Aqua, Violet')},
       {id:'lashStyle', label:'Lash Style', type:'multi', opts:split('Natural, Long, Extra Long, Wispy, Dramatic, Spiky, Doll-Like, Editorial, Volume, Mega Volume, Fluffy, Cat-Eye, Wet Look, Hybrid, Mink, Magnetic, Cluster, Bottom Lashes, Colored Lashes, Glitter Lashes, Rhinestone Lashes, Feathered, Thick and Full, Strip Lashes')},
       {id:'lips', label:'Lips', type:'multi', opts:split('Full, Extra Full, Soft, Heart-Shaped, Glossy, Matte, Glass-Like Gloss, Ombre Lip, Nude, Pink, Brown, Burgundy, Red')},
       {id:'teeth', label:'Teeth', type:'multi', opts:split('Natural, Bright Smile, Visible Teeth, Braces, Colorful Braces, Gold Tooth Accent, Grill Detail, No Teeth Visible')},
+      {id:'facialDetails', label:'Facial Details', optional:true, type:'multi', opts:split('Dimples (Both Cheeks), Dimple (One Cheek), Chin Dimple, Deep Dimples, Freckles, Light Freckles, Beauty Mark, Cheek Beauty Spot, Rosy Cheeks, Blushed Nose, Smile Lines, Subtle Natural Tooth Gap')},
     ]
   },
   {
@@ -621,7 +632,7 @@ const SECTIONS = [
     id:'body', num:7, title:'Body + Outfit', desc:'Build the silhouette and wardrobe.', lockable:true,
     fields:[
       {id:'bodyStyle', label:'Body Style', type:'multi', opts:split('Petite, Slim, Athletic, Curvy, Thick, Plus Size, Hourglass, Pear Shape, Tall, Short, Fashion-Doll Proportions, Exaggerated Doll Proportions, Oversized Head, Tiny Waist, Long Legs, Fuller Hips')},
-      {id:'outfit', label:'Outfit', type:'multi', opts:split('Tracksuit, Sweatsuit, Hoodie, Cropped Hoodie, Joggers, Cargo Pants, Wide-Leg Pants, Leggings, Flared Pants, Jeans, Distressed Denim, Mini Skirt, Pleated Skirt, Tennis Skirt, Shorts, Biker Shorts, Romper, Jumpsuit, Bodysuit, Tube Top, Crop Top, Graphic T-Shirt, Oversized T-Shirt, Sweater, Knit Sweater, Varsity Jacket, Bomber Jacket, Blazer, Oversized Blazer, Puffer Jacket, Denim Jacket, Leather Jacket, Faux-Fur Coat, Dress, Mini Dress, Maxi Dress, Party Dress, Holiday Dress, Pajamas, Christmas Pajamas, Halloween Costume-Inspired Fashion, Nurse Scrubs, Business Suit, Kreative Professional')},
+      {id:'outfit', label:'Outfit', type:'multi', opts:split('Tracksuit, Sweatsuit, Hoodie, Cropped Hoodie, Joggers, Cargo Pants, Wide-Leg Pants, Leggings, Flared Pants, Jeans, Distressed Denim, Mini Skirt, Pleated Skirt, Tennis Skirt, Shorts, Biker Shorts, Romper, Jumpsuit, Bodysuit, Tube Top, Crop Top, Graphic T-Shirt, Oversized T-Shirt, Sweater, Knit Sweater, Varsity Jacket, Bomber Jacket, Blazer, Oversized Blazer, Puffer Jacket, Denim Jacket, Leather Jacket, Faux-Fur Coat, Dress, Mini Dress, Maxi Dress, Party Dress, Holiday Dress, Pajamas, Christmas Pajamas, Halloween Costume-Inspired Fashion, Nurse Scrubs, Business Suit, Kreative Professional, Cropped Puffer Jacket, Long Puffer Coat, Oversized Puffer Jacket, Puffer Vest, Metallic Puffer Jacket, Shiny Puffer Jacket, Quilted Puffer Coat, Puffer Jacket With Fur Hood, Colorful Puffer Jacket, Parka, Trench Coat, Peacoat')},
       {id:'designerBrands', label:'Designer / Fashion Brand Inspiration', optional:true, type:'multi', opts:split('Fendi, Gucci, Louis Vuitton, Chanel, Prada, Versace, Dior, Balenciaga, Burberry, Hermès, Saint Laurent, Givenchy, Dolce & Gabbana, Off-White, Balmain, Moschino, Valentino, Bottega Veneta, Celine, Coach, Michael Kors, Kate Spade, Tory Burch, Ralph Lauren, Tommy Hilfiger, Juicy Couture, Baby Phat, Coogi, Nike, Jordan, Adidas, Puma, Fila, Timberland, Ugg')},
       {id:'fashionAesthetic', label:'Fashion Aesthetic', type:'multi', opts:split('Streetwear, Luxury Streetwear, Y2K, 90s, Preppy, Glam, Girly, Sporty, Cozy, Casual, Designer-Inspired, Editorial, Business, Athleisure, Alternative, Punk, Goth, Western, Holiday, Halloween, Christmas, Winter, Fall')},
     ]
@@ -629,8 +640,9 @@ const SECTIONS = [
   {
     id:'shoes', num:8, title:'Shoes + Accessories', desc:'Optional finishing details.', lockable:true,
     fields:[
-      {id:'shoes', label:'Shoes', type:'multi', opts:split('Sneakers, Chunky Sneakers, Platform Sneakers, High Tops, Retro Sneakers, Basketball Sneakers, Combat Boots, Platform Boots, Knee-High Boots, Ankle Boots, Ugg-Inspired Boots, Heels, Platform Heels, Block Heels, Pumps, Sandals, Platform Sandals, Clogs, Platform Clogs, Slippers, Fuzzy Slippers, Christmas Slippers, Mary Janes, Loafers')},
-      {id:'accessories', label:'Accessories', type:'multi', opts:split('Oversized Glasses, Tinted Glasses, Sunglasses, Baseball Cap, Snapback, Fitted Cap, Trucker Hat, Hoop Earrings, Statement Earrings, Stud Earrings, Necklaces, Layered Chains, Choker, Bracelets, Bangles, Rings, Watch, Handbag, Mini Handbag, Backpack, Phone, Tablet, Laptop, Headphones, Camera, Notebook, Coffee Cup, Beauty Tools, Hair Tools, Makeup Bag, Shopping Bags')},
+      {id:'shoes', label:'Shoes', type:'multi', opts:split('Sneakers, Chunky Sneakers, Platform Sneakers, High Tops, Retro Sneakers, Basketball Sneakers, Combat Boots, Platform Boots, Knee-High Boots, Ankle Boots, Ugg-Inspired Boots, Heels, Platform Heels, Block Heels, Pumps, Sandals, Platform Sandals, Clogs, Platform Clogs, Slippers, Fuzzy Slippers, Christmas Slippers, Mary Janes, Loafers, Ugg Boots, Tall Ugg Boots, Mini Ugg Boots, Platform Ugg Boots, Ugg Slippers')},
+      {id:'accessories', label:'Accessories', type:'multi', opts:split('Oversized Glasses, Tinted Glasses, Sunglasses, Baseball Cap, Snapback, Fitted Cap, Trucker Hat, Hoop Earrings, Statement Earrings, Stud Earrings, Necklaces, Layered Chains, Choker, Bracelets, Bangles, Rings, Watch, Handbag, Mini Handbag, Backpack, Phone, Tablet, Laptop, Headphones, Camera, Notebook, Coffee Cup, Beauty Tools, Hair Tools, Makeup Bag, Shopping Bags, Crossbody Bag, Tote Bag, Clutch, Belt Bag, Fanny Pack, Designer-Inspired Bag, Luggage, Passport, Bucket Hat, Beanie, Beret, Headband, Bandana, Silk Scarf, Scarf, Fur Stole, Shawl, Gloves, Fingerless Gloves, Pearl Necklace, Pendant Necklace, Nameplate Necklace, Crown Pendant, Charm Bracelet, Tennis Bracelet, Anklet, Toe Ring, Body Chain, Belly Chain, Waist Beads, Nose Ring, Septum Ring, Ear Cuffs, Grillz, Designer Belt, Suspenders, Tie, Bow Tie, Pocket Square, Cufflinks, Brooch, Lapel Pins, Lanyard, ID Badge, Umbrella, Tumbler Cup, Water Bottle, Boba Tea, Lollipop, Bubble Gum, Stuffed Animal, Teddy Bear, Pet Dog, Pet Cat, Plush Keychain, Charm Keychain, Sunglasses on Head, Heart-Shaped Sunglasses, Star-Shaped Sunglasses, Face Jewels, Hair Chopsticks, Pearl Headband, Ribbon Choker, Bow Choker, Letter Necklace, Initial Ring, Stacked Rings, Mood Ring, Friendship Bracelets, Sweatbands, Wristbands, Leg Warmers, Knee Socks, Ankle Socks, Fuzzy Socks, Tights, Fishnet Stockings, Garter, Leather Gloves, Lace Gloves, Opera Gloves, Phone Charm, Ice Cream Cone, Champagne Glass, Wine Glass, Bouquet of Flowers, Balloons, Microphone, Boombox, Skateboard, Shopping Cart, Charm Necklace, Charm Earrings, Charm Anklet, Charm Belt, Bag Charms, Dangling Charms, Initial Charms, Birthstone Charms, Heart Charms, Butterfly Charms, Gold Charm Stack, Silver Charm Bracelet')},
+      {id:'hats', label:'Hats + Headwear', optional:true, type:'multi', opts:split('Beanie, Slouchy Beanie, Pom-Pom Beanie, Knit Cap, Beret, Cowgirl Hat, Cowboy Hat, Pink Cowgirl Hat, Rhinestone Cowgirl Hat, Baseball Cap, Backwards Cap, Snapback, Fitted Cap, Trucker Hat, Dad Hat, Bucket Hat, Visor, Sun Hat, Wide-Brim Floppy Hat, Straw Hat, Fedora, Newsboy Cap, Beret With Pin, Bonnet, Silk Scarf Headwrap, Head Wrap, Turban, Durag, Bandana, Headband, Crown, Tiara, Top Hat, Santa Hat, Witch Hat, Graduation Cap, Chef Hat, Hard Hat, Nurse Cap, Winter Ear Muffs, Faux Fur Hat, Ushanka, Pillbox Hat, Fascinator, Church Hat, Derby Hat, Cloche Hat, Aviator Cap')},
       {id:'shoeAccessoryNotes', label:'Shoe / Accessory Color Notes', optional:true, type:'text', placeholder:'Example: pastel yellow shoes with pink charms'},
     ]
   },
@@ -638,7 +650,7 @@ const SECTIONS = [
     id:'personality', num:9, title:'Personality + Theme', desc:'Select a mood or general theme.', lockable:true,
     fields:[
       {id:'personality', label:'Personality', type:'multi', opts:split('Sweet, Confident, Bossy, Bougie, Sassy, Funny, Sarcastic, Shy, Playful, Rebellious, Glamorous, Sophisticated, Professional, Kreative, Nerdy, Fashion Obsessed, Beauty Obsessed, Sneakerhead, Cozy Girl, Holiday Lover, Spooky Girl, Christmas Lover')},
-      {id:'generalTheme', label:'General Theme', type:'multi', opts:split('Everyday, Fashion, Beauty, Business, Birthday, Girls Night, Shopping, Brunch, Travel, School, College, Graduation, Salon, Nail Salon, Makeup, Social Media, Kreator, Entrepreneur, Gamer, Music, Pajama Party, Cozy Day, Winter, Fall, Spring, Summer')},
+      {id:'generalTheme', label:'General Theme', type:'multi', opts:split('Everyday, Fashion, Beauty, Business, Birthday, Girls Night, Shopping, Brunch, Travel, School, College, Graduation, Salon, Nail Salon, Makeup, Social Media, Character, Entrepreneur, Gamer, Music, Pajama Party, Cozy Day, Winter, Fall, Spring, Summer')},
     ]
   },
   {
@@ -665,13 +677,21 @@ const SECTIONS = [
     ]
   },
   {
-    id:'typography', num:12, title:'Typography', desc:'Use exact text and style it to match.', lockable:true,
+    id:'d9', num:12, title:'Divine Nine Tribute', desc:'Pick one or more of the Divine Nine for a tribute design in that organization\'s colors and spirit (inspired by, never official crests or logos).', lockable:true,
+    fields:[
+      {id:'d9Org', label:'Divine Nine Organization', optional:true, type:'multi', opts:split('Alpha Kappa Alpha (AKA), Alpha Phi Alpha (APA), Delta Sigma Theta (DST), Zeta Phi Beta (ZPB), Sigma Gamma Rho (SGRho), Kappa Alpha Psi (KAPsi), Omega Psi Phi (OPP), Phi Beta Sigma (PBS), Iota Phi Theta (IPT)')},
+      {id:'d9Elements', label:'Divine Nine Details', optional:true, type:'multi', opts:split('Ivy Leaves, Pearls, Stole + Sash, Line Jacket, Paddle, Cane, Greek Letter Charms, Step Show Pose, Homecoming Tailgate, Founders Day Celebration, Graduation Cap + Gown, Line Sisters or Brothers Group Pose, Yard Show Pose, Service Project, Campus Greek Plot')},
+    ]
+  },
+  {
+    id:'typography', num:13, title:'Typography', desc:'Use exact text and style it to match.', lockable:true,
     fields:[
       {id:'exactText', label:'Exact Text', type:'text', placeholder:'Example: "Holiday Mood"', hint:'The generator will append strict text-accuracy instructions automatically.'},
       {id:'subtext', label:'Subtext / Tagline', optional:true, type:'text', placeholder:'Example: "Est. 2025" — a smaller line under the main text', hint:'A secondary line of text, styled to complement the main text.'},
       {id:'numberYear', label:'Number / Year', optional:true, type:'text', placeholder:'Example: "25" or "Class of 2025"', hint:'Great for varsity numbers, chenille patches, and class years.'},
       {id:'typographyStyle', label:'Typography Style', type:'multi', opts:split('Bold Sans Serif, Condensed Sans Serif, Rounded, Bubble, Puffy, Balloon, Graffiti, Wildstyle Graffiti, Handwritten, Script, Brush Script, Calligraphy, Retro, Y2K, Varsity, Collegiate, Letterman, Western, Gothic, Blackletter, Luxury Serif, Editorial Serif, Cartoon-Inspired, Streetwear, Chrome, Inflated, Melted, Candy, Frosted, Chenille, Crochet, Knitted, Furry, Plush, Quilted, Floral, Rhinestone, Gemstone, Metallic, Foil Stamped, Neon, Neon Sign, Embroidered, Stitched, Cross-Stitch, Patch, Sticker Style, Comic Book, Airbrush, Tattoo Script, Stencil, Chalk, Typewriter, Woodblock, Vintage Sign Painted, Drippy Paint, Marker, Ransom Note, Cut Paper Collage, Newspaper Clipping, Monogram, Greek Letter Style')},
       {id:'textCase', label:'Text Case', type:'multi', opts:split('Uppercase, Lowercase, Title Case, Small Caps, Mixed Case')},
+      {id:'typographySize', label:'Typography Size', optional:true, keepOrder:true, type:'multi', opts:split('Small, Medium, Large')},
       {id:'textWeight', label:'Text Weight', type:'multi', opts:split('Thin, Light, Regular, Medium, Bold, Extra Bold, Black / Heavy, Variable Weight')},
       {id:'letterSpacing', label:'Letter Spacing', type:'multi', opts:split('Tight, Normal, Wide, Extra Wide, Condensed')},
       {id:'material', label:'Material', type:'multi', opts:split('Matte, Glossy, Chrome, Gold, Silver, Rose Gold, Glitter, Rhinestone, Crystal, Gel, Glass, Plastic, Rubber, Balloon, Puffy, Plush, Fur, Faux Fur, Chenille, Crochet, Knitted, Terry Cloth, Fleece, Sherpa, Wool, Velvet, Satin, Denim, Leather, Suede, Sequin, Foil, Enamel, Vinyl, Candy, Chocolate, Frosting, Gingerbread, Peppermint, Snow, Ice, Fire, Smoke, Slime, Flowers, Feathers')},
@@ -684,7 +704,7 @@ const SECTIONS = [
     ]
   },
   {
-    id:'elements', num:13, title:'Supporting Elements + Colors', desc:'Optional decorative elements and palette direction.', lockable:true,
+    id:'elements', num:14, title:'Supporting Elements + Colors', desc:'Optional decorative elements and palette direction.', lockable:true,
     fields:[
       {id:'supportingElements', label:'Supporting Elements', type:'multi', opts:split('Stars, Sparkles, Hearts, Butterflies, Flowers, Roses, Clouds, Rainbows, Sun, Moon, Bows, Beads, Diamonds, Pearls, Rhinestones, Chains, Crowns, Flames, Lightning Bolts, Skulls, Lips, Eyes, Smiley Faces, Peace Signs, Speech Bubbles, Exclamation Marks, Question Marks, Arrows, Graffiti Marks, Paint Splashes, Paint Brushes, Stickers, Dollar Signs, Money, Shopping Bags, Handbags, Sneakers, Headphones, Phones, Laptops, Cameras, Makeup, Hair Tools, Musical Notes, Vinyl Records, Cassette Tapes, Basketballs, Trophies, Medals, Dice, Playing Cards, Game Controllers, Airplanes, Palm Trees, Coffee, Books, Notebooks, Confetti, Balloons, Fireworks, Lollipops, Gumdrops, Sprinkles, Cotton Candy, Rock Candy, Jellybeans, Pumpkins, Ghosts, Bats, Spiderwebs, Candy Corn, Black Cats, Witch Hats, Potions, Cauldrons, Tombstones, Snowflakes, Ornaments, Candy Canes, Gingerbread, Christmas Trees, Gifts, Stockings, Peppermints, Hot Cocoa, Christmas Lights, Snow, Bells, Holly, Cookies')},
       {id:'presetPalette', label:'Preset Palette', optional:true, type:'multi', opts:PALETTE_PRESET_OPTS},
@@ -692,14 +712,15 @@ const SECTIONS = [
     ]
   },
   {
-    id:'pose', num:14, title:'Pose + Background', desc:'Control where the character appears and how they pose.', lockable:true,
+    id:'pose', num:15, title:'Pose + Background', desc:'Control where the character appears and how they pose.', lockable:true,
     fields:[
       {id:'pose', label:'Pose', type:'multi', opts:split('Standing, Walking, Sitting, Cross-Legged, Leaning, Sitting on Typography, Leaning Against Typography, Arms Crossed, Hand on Hip, Holding Phone, Taking Selfie, Holding Handbag, Looking Over Shoulder, Pointing, Waving, Dancing, Jumping, Shopping, Drinking Coffee, Typing, Working on Laptop, Adjusting Glasses, Playing With Hair, Rolling Eyes')},
-      {id:'background', label:'Background', type:'multi', opts:split('Transparent Background, White Studio, Solid Color, Gradient, Paint Splatter Background, Luxury Studio, Editorial Studio, Bedroom, Beauty Room, Closet, Salon, Office, Classroom, City Street, Shopping Center, Christmas Living Room, Christmas Tree, Winter Wonderland, Snowy Street, Halloween Room, Haunted House, Pumpkin Patch, Abstract, Typography Background, Modern Minimalist Loft, Modern Penthouse, Modern Boutique, Modern Art Gallery, Modern Kitchen, Modern Coffee Shop, Modern Rooftop Lounge, Modern Fitness Studio, Neon City Night, Glass Skyscraper Skyline, Pastel Geometric Shapes, Marble and Gold Studio, Instagram Pink Studio, Retro 70s Living Room, Retro 80s Neon Arcade, Retro 90s Bedroom, 90s Sitcom Living Room, Y2K Chrome Room, Vintage Diner, Vintage Record Shop, Vintage Beauty Salon, Vintage Barbershop, Vintage Roller Rink, Vintage Hollywood Glam, Vintage Parisian Cafe, Vintage Floral Wallpaper, Vintage Polaroid Frame, Vintage Postcard, Art Deco Lounge, Victorian Parlor, Retro Supper Club, Vintage Drive-In Theater, Vintage Soul Train Stage, Vintage Magazine Cover, Retro Checkerboard Floor, Vintage Carnival, Old School Hip-Hop Block Party')},
+      {id:'handSigns', label:'Hand Signs + Gestures', optional:true, type:'multi', opts:split('Heart Hands, Finger Heart, Heart Shape With Both Hands, Peace Sign, Double Peace Signs, Peace Sign Near Face, Blowing a Kiss, Thumbs Up, Thumbs Down, OK Sign, Shh Finger on Lips, Wave, Salute, Fist Bump, Fist Raised, Black Power Fist, Rock On Sign, Shaka Sign, Call Me Hand, Pointing at Camera, Pointing at Text, Framing Face With Hands, Hands on Cheeks, Hands Behind Head, Hand on Chin Thinking, Hand Over Heart, Praying Hands, Clapping, Finger Guns, Crossed Fingers, Air Quotes, Money Rub Fingers, Hands Up Celebrating, Flexing Muscles, Jazz Hands, Hair Flip, Fixing Glasses, Adjusting Hat, Adjusting Collar, Covering Mouth Giggling, Waving Goodbye, Number One Finger, Number Two Fingers, Holding Peace Sign Under Chin')},
+      {id:'background', label:'Background', type:'multi', opts:split('Transparent Background, White Studio, Solid Color, Gradient, Paint Splatter Background, Luxury Studio, Editorial Studio, Bedroom, Beauty Room, Closet, Salon, Office, Classroom, City Street, Shopping Center, Christmas Living Room, Christmas Tree, Winter Wonderland, Snowy Street, Halloween Room, Haunted House, Pumpkin Patch, Abstract, Typography Background, Modern Minimalist Loft, Modern Penthouse, Modern Boutique, Modern Art Gallery, Modern Kitchen, Modern Coffee Shop, Modern Rooftop Lounge, Modern Fitness Studio, Neon City Night, Glass Skyscraper Skyline, Pastel Geometric Shapes, Marble and Gold Studio, Instagram Pink Studio, Retro 70s Living Room, Retro 80s Neon Arcade, Retro 90s Bedroom, 90s Sitcom Living Room, Y2K Chrome Room, Vintage Diner, Vintage Record Shop, Vintage Beauty Salon, Vintage Barbershop, Vintage Roller Rink, Vintage Hollywood Glam, Vintage Parisian Cafe, Vintage Floral Wallpaper, Vintage Polaroid Frame, Vintage Postcard, Art Deco Lounge, Victorian Parlor, Retro Supper Club, Vintage Drive-In Theater, Vintage Soul Train Stage, Vintage Magazine Cover, Retro Checkerboard Floor, Vintage Carnival, Old School Hip-Hop Block Party, New York City Skyline, Times Square at Night, Brooklyn Brownstone Street, Harlem Brownstone Block, Atlanta Skyline, Los Angeles Palm Tree Boulevard, Hollywood Hills Sunset, Miami Beach Skyline, Chicago Skyline, Houston Skyline, Dallas Skyline, Detroit Skyline, Charlotte Skyline, Jackson Mississippi Downtown, Memphis Beale Street, Nashville Music Row, New Orleans French Quarter, Washington DC Monuments, Philadelphia Rowhouse Street, Baltimore Harbor, Las Vegas Strip at Night, San Francisco Golden Gate Bridge, Seattle Skyline, Paris Eiffel Tower View, London Big Ben Street, Tokyo Neon Street, Dubai Skyline, Rio de Janeiro Beachfront, Lagos Skyline, Santorini White Rooftops')},
     ]
   },
   {
-    id:'composition', num:15, title:'Composition + Rendering', desc:'Final presentation and quality direction.', lockable:true,
+    id:'composition', num:16, title:'Composition + Rendering', desc:'Final presentation and quality direction.', lockable:true,
     fields:[
       {id:'composition', label:'Composition', type:'multi', opts:split('Full Body, Three-Quarter Body, Waist Up, Bust Portrait, Close-Up, Extreme Beauty Close-Up, Character Centered, Character Left, Character Right, Asymmetrical, Editorial Poster, Character Trio, Product Graphic, Sticker Composition, PNG Asset, Character + Giant Text, Character Sitting on Letters, Character in Front of Letters, Character Behind Letters')},
       {id:'renderingStyle', label:'Rendering Style', type:'multi', opts:split('High-Quality Commercial, Premium Commercial Quality, Print-Ready Commercial Grade, Soft 3D, Semi-Realistic, Hyper-Realistic, Editorial, Animated Film Quality, Toy Photography, Collectible Doll, Fashion Campaign, Beauty Campaign, Flat Vector Illustration, Photorealistic Render, Stylized 3D Toy Render, Sticker / PNG Cutout')},
@@ -900,7 +921,12 @@ function renderField(f){
     chips.className='chips';
     // order: None first, options A–Z, your own added options, then Custom last
     const cmp = (a,b)=> a.localeCompare(b, undefined, {numeric:true, sensitivity:'base'});
-    const builtIn = f.opts.filter(o=> !/^Custom\b/i.test(o)).sort(cmp);
+    const groupsDef = FIELD_GROUPS[f.id] || null;
+    const groupOf = {}; const groupNames = groupsDef ? Object.keys(groupsDef) : [];
+    if(groupsDef) groupNames.forEach(g=> groupsDef[g].forEach(o=>{ groupOf[o]=g; }));
+    const gIdx = o=> groupsDef ? (o in groupOf ? groupNames.indexOf(groupOf[o]) : groupNames.length) : 0;
+    const builtIn = f.opts.filter(o=> !/^Custom\b/i.test(o));
+    if(!f.keepOrder) builtIn.sort((a,b)=> (gIdx(a)-gIdx(b)) || cmp(a,b)); // sizes keep their natural Small > Medium > Large order
     const pinnedCustom = f.opts.filter(o=> /^Custom\b/i.test(o));
     const allOpts = builtIn.concat(customOpts[f.id], pinnedCustom);
 
@@ -924,6 +950,7 @@ function renderField(f){
     syncNone();
     chips.appendChild(noneChip);
 
+    let lastGroup = null;
     allOpts.forEach(opt=>{
       const c = document.createElement('button');
       c.type='button';
@@ -950,6 +977,16 @@ function renderField(f){
         syncNone();
         refreshAll();
       });
+      if(groupsDef){
+        const gName = customOpts[f.id].includes(opt) ? 'Your Options' : (groupOf[opt] || 'More');
+        if(gName !== lastGroup){
+          const lab = document.createElement('div');
+          lab.className = 'chip-group-label';
+          lab.textContent = gName;
+          chips.appendChild(lab);
+          lastGroup = gName;
+        }
+      }
       chips.appendChild(c);
     });
 
@@ -1019,6 +1056,8 @@ function updateColorInputsDisplay(){
 /* ============ RENDER: SECTIONS (accordion, stacked) ============ */
 const openSections = {};
 SECTIONS.forEach((sec, i)=>{ openSections[sec.id] = i===0; }); // first section open by default
+
+const FIELD_GROUPS = {"outfit": {"Tops + Sweaters": ["Hoodie", "Cropped Hoodie", "Graphic T-Shirt", "Oversized T-Shirt", "Sweater", "Knit Sweater", "Crop Top", "Tube Top", "Bodysuit"], "Bottoms": ["Joggers", "Cargo Pants", "Wide-Leg Pants", "Leggings", "Flared Pants", "Jeans", "Distressed Denim", "Mini Skirt", "Pleated Skirt", "Tennis Skirt", "Shorts", "Biker Shorts"], "Jackets + Coats": ["Varsity Jacket", "Bomber Jacket", "Blazer", "Oversized Blazer", "Denim Jacket", "Leather Jacket", "Faux-Fur Coat", "Parka", "Trench Coat", "Peacoat"], "Puffer Jackets": ["Puffer Jacket", "Cropped Puffer Jacket", "Long Puffer Coat", "Oversized Puffer Jacket", "Puffer Vest", "Metallic Puffer Jacket", "Shiny Puffer Jacket", "Quilted Puffer Coat", "Puffer Jacket With Fur Hood", "Colorful Puffer Jacket"], "Dresses + One-Pieces": ["Dress", "Mini Dress", "Maxi Dress", "Party Dress", "Holiday Dress", "Romper", "Jumpsuit"], "Sets + Loungewear": ["Tracksuit", "Sweatsuit", "Pajamas", "Christmas Pajamas"], "Work + Special": ["Business Suit", "Nurse Scrubs", "Kreative Professional", "Halloween Costume-Inspired Fashion"]}, "shoes": {"Sneakers": ["Sneakers", "Chunky Sneakers", "Platform Sneakers", "High Tops", "Retro Sneakers", "Basketball Sneakers"], "Boots": ["Combat Boots", "Platform Boots", "Knee-High Boots", "Ankle Boots"], "Ugg Boots": ["Ugg-Inspired Boots", "Ugg Boots", "Tall Ugg Boots", "Mini Ugg Boots", "Platform Ugg Boots", "Ugg Slippers"], "Heels": ["Heels", "Platform Heels", "Block Heels", "Pumps"], "Sandals + Clogs": ["Sandals", "Platform Sandals", "Clogs", "Platform Clogs"], "Slippers + Flats": ["Slippers", "Fuzzy Slippers", "Christmas Slippers", "Mary Janes", "Loafers"]}, "accessories": {"Jewelry": ["Hoop Earrings", "Statement Earrings", "Stud Earrings", "Necklaces", "Layered Chains", "Choker", "Bracelets", "Bangles", "Rings", "Watch", "Pearl Necklace", "Pendant Necklace", "Nameplate Necklace", "Crown Pendant", "Tennis Bracelet", "Anklet", "Toe Ring", "Body Chain", "Belly Chain", "Waist Beads", "Nose Ring", "Septum Ring", "Ear Cuffs", "Grillz", "Letter Necklace", "Initial Ring", "Stacked Rings", "Mood Ring", "Friendship Bracelets", "Face Jewels", "Ribbon Choker", "Bow Choker"], "Jewelry Charms": ["Charm Bracelet", "Charm Necklace", "Charm Earrings", "Charm Anklet", "Charm Belt", "Bag Charms", "Dangling Charms", "Initial Charms", "Birthstone Charms", "Heart Charms", "Butterfly Charms", "Gold Charm Stack", "Silver Charm Bracelet", "Charm Keychain", "Phone Charm"], "Bags + Travel": ["Handbag", "Mini Handbag", "Backpack", "Makeup Bag", "Shopping Bags", "Crossbody Bag", "Tote Bag", "Clutch", "Belt Bag", "Fanny Pack", "Designer-Inspired Bag", "Luggage", "Passport"], "Eyewear": ["Oversized Glasses", "Tinted Glasses", "Sunglasses", "Sunglasses on Head", "Heart-Shaped Sunglasses", "Star-Shaped Sunglasses"], "Hats + Hair": ["Baseball Cap", "Snapback", "Fitted Cap", "Trucker Hat", "Bucket Hat", "Beanie", "Beret", "Headband", "Bandana", "Hair Chopsticks", "Pearl Headband"], "Scarves, Gloves + Legwear": ["Silk Scarf", "Scarf", "Fur Stole", "Shawl", "Gloves", "Fingerless Gloves", "Leather Gloves", "Lace Gloves", "Opera Gloves", "Sweatbands", "Wristbands", "Leg Warmers", "Knee Socks", "Ankle Socks", "Fuzzy Socks", "Tights", "Fishnet Stockings", "Garter"], "Menswear Details": ["Designer Belt", "Suspenders", "Tie", "Bow Tie", "Pocket Square", "Cufflinks", "Brooch", "Lapel Pins"], "Tech + Everyday": ["Phone", "Tablet", "Laptop", "Headphones", "Camera", "Notebook", "Lanyard", "ID Badge", "Umbrella", "Beauty Tools", "Hair Tools", "Microphone", "Boombox", "Skateboard"], "Food, Drinks + Props": ["Coffee Cup", "Tumbler Cup", "Water Bottle", "Boba Tea", "Lollipop", "Bubble Gum", "Ice Cream Cone", "Champagne Glass", "Wine Glass", "Bouquet of Flowers", "Balloons", "Shopping Cart"], "Plush + Pets": ["Stuffed Animal", "Teddy Bear", "Pet Dog", "Pet Cat", "Plush Keychain"]}};
 
 function renderSections(){
   const col = document.getElementById('sectionsCol');
@@ -1091,6 +1130,11 @@ function listOrNull(fieldId){
 }
 
 /* ---- Shared section text builders ---- */
+function teethShown(){
+  const t = state.teeth || new Set(), f = state.facialDetails || new Set(), e = state.expression || new Set();
+  const teethPicked = Array.from(t).some(x=> x !== 'No Teeth Visible');
+  return teethPicked || f.has('Subtle Natural Tooth Gap') || e.has('Big Smile') || e.has('Laughing');
+}
 function getCharacterText(){
   const charBits = [];
   const aes = listOrNull('characterAesthetic');
@@ -1098,6 +1142,11 @@ function getCharacterText(){
 
   const gen = listOrNull('gender');
   if(gen) charBits.push(`Gender: ${gen}.`);
+  const age = listOrNull('ageRange');
+  const MINOR_AGES = ['Baby','Toddler','Child','Adolescent','Teen'];
+  const isMinor = MINOR_AGES.some(a=> state.ageRange && state.ageRange.has(a));
+  if(age) charBits.push(`Age: ${age}.`);
+  if(isMinor) charBits.push('Age-appropriate, wholesome, family-friendly styling, outfit and pose.');
 
   const eth = listOrNull('ethnicity');
   const skin = listOrNull('skinTone');
@@ -1106,13 +1155,15 @@ function getCharacterText(){
   if(state.appearanceNotes) charBits.push(`Appearance notes: ${state.appearanceNotes}.`);
 
   const faceBits = [];
-  ['faceShape','expression','eyeShape','eyeColor','lashStyle','lips','teeth'].forEach(id=>{
-    const v = listOrNull(id);
+  ['faceShape','expression','eyeShape','eyeColor','lashStyle','lips','teeth','facialDetails'].forEach(id=>{
+    let v = listOrNull(id);
+    if(v && id==='facialDetails') v = v.replace('Subtle Natural Tooth Gap', 'a very small, subtle, natural gap between the two upper front teeth, narrow and symmetrical, with every tooth evenly shaped, aligned and complete');
     if(v) faceBits.push(v);
   });
   if(faceBits.length) charBits.push(`Face + expression: ${faceBits.join('; ')}.`);
+  if(teethShown()) charBits.push('Teeth rendered naturally and lifelike: healthy, bright, clean teeth with a natural warm white tone, a glossy moist shine with soft highlights, individually shaped teeth with natural rounded edges, gentle shadow between teeth, and a soft pink gumline. Fresh, vibrant and realistic, not dull, not gray, not chalky, not flat.');
 
-  const mk = listOrNull('makeup');
+  const mk = isMinor ? null : listOrNull('makeup'); // no makeup line for baby, toddler, child, adolescent or teen characters
   if(mk) charBits.push(`Makeup: ${mk}.`);
 
   const nailBits = [];
@@ -1142,6 +1193,8 @@ function getCharacterText(){
   const shoes = listOrNull('shoes');
   const accs = listOrNull('accessories');
   if(shoes) charBits.push(`Shoes: ${shoes}.`);
+  const hatsTxt = listOrNull('hats');
+  if(hatsTxt) charBits.push(`Hats + headwear: ${hatsTxt}.`);
   if(accs) charBits.push(`Accessories: ${accs}.`);
   if(state.shoeAccessoryNotes) charBits.push(`Shoe/accessory color notes: ${state.shoeAccessoryNotes}.`);
 
@@ -1153,6 +1206,8 @@ function getCharacterText(){
 
   const pose = listOrNull('pose');
   if(pose) charBits.push(`Pose: ${pose}.`);
+  const hands = listOrNull('handSigns');
+  if(hands) charBits.push(`Hand signs + gestures: ${hands}, hands drawn with natural anatomy, five fingers each, clearly readable gestures.`);
 
   return charBits.join(' ');
 }
@@ -1173,6 +1228,15 @@ function getTypographyText(){
   const balance = listOrNull('textCharacterBalance');
   if(style) typoBits.push(`Typography style: ${style}.`);
   if(textCase) typoBits.push(`Text case: ${textCase}.`);
+  if(state.typographySize && state.typographySize.size){
+    const SIZE_TEXT = {
+      'Small':'small and understated, taking up only a modest part of the composition so the character is the main focus',
+      'Medium':'medium sized, balanced with the character so both read clearly',
+      'Large':'large and dominant, filling most of the composition as the main focus with the character sharing the space'
+    };
+    const sizes = Array.from(state.typographySize).map(x=> SIZE_TEXT[x] ? `${x} (${SIZE_TEXT[x]})` : x);
+    typoBits.push(`Typography size: ${sizes.join('; ')}.`);
+  }
   if(textWeight) typoBits.push(`Text weight: ${textWeight}.`);
   if(letterSpacing) typoBits.push(`Letter spacing: ${letterSpacing}.`);
   if(material) typoBits.push(`Material: ${material}.`);
@@ -1195,13 +1259,32 @@ function getArtStyleText(){
   return artStyle ? `Art style: ${artStyle}.` : '';
 }
 
+const D9_COLORS = {
+  'Alpha Kappa Alpha (AKA)':'salmon pink and apple green',
+  'Alpha Phi Alpha (APA)':'black and old gold',
+  'Delta Sigma Theta (DST)':'crimson and cream',
+  'Zeta Phi Beta (ZPB)':'royal blue and white',
+  'Sigma Gamma Rho (SGRho)':'royal blue and gold',
+  'Kappa Alpha Psi (KAPsi)':'crimson and cream',
+  'Omega Psi Phi (OPP)':'royal purple and old gold',
+  'Phi Beta Sigma (PBS)':'royal blue and pure white',
+  'Iota Phi Theta (IPT)':'charcoal brown and gilded gold'
+};
 function getThemeText(){
   const themeBits = [];
   ['generalTheme','halloweenTheme','christmasTheme','valentinesTheme','easterTheme','thanksgivingTheme','newYearsTheme','juneteenthTheme','july4thTheme','winterTheme','fallTheme','springTheme','summerTheme'].forEach(id=>{
     const v = listOrNull(id);
     if(v) themeBits.push(v);
   });
-  return themeBits.length ? themeBits.join('; ')+'.' : '';
+  let out = themeBits.length ? themeBits.join('; ')+'.' : '';
+  const orgs = Array.from(state.d9Org || []);
+  if(orgs.length){
+    const names = orgs.map(o=> D9_COLORS[o] ? `${o.replace(/\s*\(.*\)$/,'')} (${D9_COLORS[o]})` : o);
+    out += ` Divine Nine tribute design inspired by ${names.join('; ')}, using the organization's signature colors and spirit. Do not include official crests, logos, shields or registered symbols.`;
+  }
+  const d9els = listOrNull('d9Elements');
+  if(d9els) out += ` Divine Nine details: ${d9els}.`;
+  return out.trim();
 }
 
 function getElementsText(){
@@ -1260,6 +1343,8 @@ function buildCombinedPrompt(){
   if(showCharacter){
     const charText = getCharacterText();
     if(charText) parts.push(charText);
+    const charExtras = getCharacterExtrasText();
+    if(charExtras) parts.push(charExtras);
   }
 
   const themeText = getThemeText();
@@ -1278,6 +1363,9 @@ function buildCombinedPrompt(){
 
   const bgText = getBackgroundText();
   if(bgText) parts.push(`Background: ${bgText}`);
+
+  const printText = getPrintSetupText();
+  if(printText) parts.push(printText);
 
   parts.push(getCompRenderText());
 
@@ -1302,6 +1390,8 @@ function buildCharacterPrompt(){
 
   const charText = getCharacterText();
   if(charText) parts.push(charText);
+  const charExtras = getCharacterExtrasText();
+  if(charExtras) parts.push(charExtras);
 
   const themeText = getThemeText();
   if(themeText) parts.push(themeText);
@@ -1314,6 +1404,9 @@ function buildCharacterPrompt(){
 
   const bgText = getBackgroundText();
   if(bgText) parts.push(`Background: ${bgText}`);
+
+  const printText = getPrintSetupText();
+  if(printText) parts.push(printText);
 
   parts.push(getCompRenderText());
 
@@ -1342,6 +1435,9 @@ function buildTypographyPrompt(){
   const bgText = getBackgroundText();
   if(bgText) parts.push(`Background: ${bgText}`);
 
+  const printText = getPrintSetupText();
+  if(printText) parts.push(printText);
+
   parts.push(getCompRenderText());
 
   return parts.join('\n').trim();
@@ -1352,6 +1448,8 @@ function buildNegativePrompt(){
   const base = ['blurry','low quality','low resolution','distorted anatomy','extra limbs','extra fingers','missing fingers','deformed hands','asymmetrical face','watermark','signature','duplicate character','mutated proportions','oversaturated','washed out colors','pixelated','artifacting','cropped','out of frame'];
   const dynamic = [];
   if(state.exactText) dynamic.push('misspelled text, warped letters, incorrect letterforms, extra or missing letters');
+  if(teethShown()) dynamic.push('dull teeth, gray teeth, yellow teeth, chalk-like teeth, flat blocky teeth, fake-looking teeth, matte teeth, teeth without gum line');
+  if(state.facialDetails && state.facialDetails.has('Subtle Natural Tooth Gap')) dynamic.push('unnaturally wide tooth gap, missing teeth, misshapen teeth, uneven teeth');
   if(!listOrNull('halloweenTheme')) dynamic.push('no Halloween imagery unless specified');
   if(!listOrNull('christmasTheme')) dynamic.push('no Christmas imagery unless specified');
   return 'Avoid: ' + base.concat(dynamic).join(', ') + '.';
@@ -1373,11 +1471,98 @@ function hasAnySelection(){
 
 let activePromptTab = 'combined'; // combined | character | typography | negative
 
+const PRINT_TEXT = {
+  'DTF Shirt Transfer':'isolated design on a transparent or solid white background, centered, clean sharp edges, bold saturated colors suited to DTF printing, no mockup, no shirt, no shadow outside the design',
+  'Sublimation Print':'high-detail design with vibrant saturated colors on a transparent or white background, the full artwork visible with nothing cut off, no mockup',
+  'Sticker Sheet':'laid out as a sticker sheet with each sticker separated by clear spacing and a thick white die-cut border, on a plain background, no overlap',
+  'GoodNotes Digital Sticker':'individual digital sticker with clean edges and a transparent background, flat clear colors, centered, no shadow',
+  'Phone Case':'tall vertical phone-case layout with the main subject centered and key details kept away from the camera cutout area, full-bleed background, no mockup',
+  'Mug Wrap':'wide horizontal mug-wrap layout with continuous artwork and the main subject placed slightly left of center, no mockup',
+  'Tumbler Wrap':'tall narrow tumbler-wrap layout with seamless left and right edges, no mockup',
+  'Poster / Wall Art':'vertical poster layout with a balanced composition and clear margins around the edges, ready to frame, no mockup',
+  'Chenille Patch':'designed as a chenille patch with a thick merrowed border, simple bold shapes, a limited number of colors and a raised textured thread look, on a plain background',
+  'Embroidered Patch':'designed as an embroidered patch with a stitched border, simplified shapes and a limited number of thread colors, on a plain background',
+  'Social Media Post':'square or portrait social media layout with a clear focal point and safe margins for text',
+  'Flyer':'vertical flyer layout with a clear focal point and space reserved for text blocks'
+};
+function getPrintSetupText(){
+  const sel = Array.from(state.printSetup || []);
+  if(!sel.length) return '';
+  return 'Print-ready setup: ' + sel.map(k=> PRINT_TEXT[k] || k).join('; ') + '.';
+}
+function getCharacterExtrasText(){
+  const bits = [];
+  const group = listOrNull('groupType');
+  if(group) bits.push(`Group: ${group}, shown together with natural interaction between the characters.`);
+  const pets = listOrNull('petCompanion');
+  if(pets) bits.push(`Pet companion: ${pets}, drawn in the same art style as the character with natural pet anatomy, posed close to the character.`);
+  const count = listOrNull('sheetCount');
+  const sheet = listOrNull('characterSheet');
+  if(sheet) bits.push(`Character sheet: ${sheet}${count ? ', ' + count + ' versions in total' : ''}. Keep the exact same character in every version, with identical face, hair, skin tone, outfit and proportions, arranged in a clean grid at a consistent scale on a plain background.`);
+  const sticker = listOrNull('stickerSheet');
+  if(sticker) bits.push(`Sticker sheet: ${sticker}${count ? ', ' + count + ' stickers in total' : ''}. Each sticker shows the same character with a different pose, expression, hand sign or prop, arranged in an evenly spaced grid, each with a thick white die-cut border and no overlap.`);
+  return bits.join(' ');
+}
+function getListingStyleWords(){
+  const ids = ['christmasTheme','halloweenTheme','valentinesTheme','easterTheme','thanksgivingTheme','newYearsTheme','juneteenthTheme','july4thTheme','winterTheme','fallTheme','springTheme','summerTheme','generalTheme','profession','designType','typographyStyle','material','characterAesthetic','artStyle','fashionAesthetic','d9Org'];
+  const out = [];
+  ids.forEach(id=>{ if(state[id] instanceof Set) Array.from(state[id]).forEach(v=> out.push({id, v: id==='d9Org' ? v.replace(/\s*\(.*\)$/,'') : v})); });
+  return out;
+}
+function buildListingCopy(){
+  const words = getListingStyleWords();
+  const by = (...ids)=> words.filter(w=> ids.includes(w.id)).map(w=> w.v);
+  const themes = by('christmasTheme','halloweenTheme','valentinesTheme','easterTheme','thanksgivingTheme','newYearsTheme','juneteenthTheme','july4thTheme','winterTheme','fallTheme','springTheme','summerTheme','generalTheme');
+  const types = by('designType');
+  const typo = by('typographyStyle');
+  const mats = by('material');
+  const prof = by('profession');
+  const lead = state.exactText ? `"${state.exactText}"` : (themes[0] || prof[0] || 'Custom Character');
+  const titleParts = [lead];
+  if(types[0]) titleParts.push(types[0]);
+  const look = [mats[0], typo[0]].filter(Boolean).join(' ');
+  if(look) titleParts.push(look + ' Design');
+  titleParts.push('Custom Character Art');
+  titleParts.push('Digital Download PNG');
+  let title = titleParts.join(' | ');
+  while(title.length > 140 && titleParts.length > 2){ titleParts.splice(titleParts.length-2,1); title = titleParts.join(' | '); }
+  if(title.length > 140) title = title.slice(0,140);
+
+  const tagSet = [];
+  const addTag = t=>{ t = String(t).toLowerCase().trim(); if(t && t.length<=20 && !tagSet.includes(t)) tagSet.push(t); };
+  words.forEach(w=> addTag(w.v));
+  if(state.exactText) addTag(state.exactText);
+  ['digital download','png design','custom character','instant download','printable art','sublimation design','dtf design'].forEach(addTag);
+  const tags = tagSet.slice(0,13);
+
+  const mood = [themes[0], typo[0], mats[0]].filter(Boolean).join(', ');
+  const desc = [
+    title,
+    '',
+    `A one-of-a-kind custom character design${mood ? ' with ' + mood.toLowerCase() + ' styling' : ''}, ready to use for your own projects.`,
+    '',
+    'What you get:',
+    '- [Number of files and file type, for example 1 high-resolution PNG with a transparent background]',
+    '- [Dimensions and resolution]',
+    '- Instant digital download. No physical item will be shipped.',
+    '',
+    'Good for:',
+    '- ' + (types.length ? types.join(', ') : 'Shirts, stickers, mugs, tumblers and more') + '.',
+    '',
+    'Please note: colors may look different on different screens and printers.',
+    'This design was created with AI assistance and finished by [your shop name].',
+    'Usage: [personal use only / commercial use allowed. Add your license terms.]'
+  ].join('\n');
+
+  return 'Title (max 140 characters):\n' + title + '\n\nTags (13 max, 20 characters each):\n' + tags.join(', ') + '\n\nDescription:\n' + desc;
+}
+
 const PROMPT_BUILDERS = {
   combined: buildCombinedPrompt,
   character: buildCharacterPrompt,
   typography: buildTypographyPrompt,
   negative: buildNegativePrompt,
+  listing: buildListingCopy,
 };
 
 /* ============ VARIATIONS ============ */
@@ -1485,17 +1670,19 @@ function withVariation(v, fn){
   finally{ Object.keys(backup).forEach(id=>{ state[id] = backup[id]; }); state.colors = backupColors; }
 }
 function getTabText(tab, v){
-  if(v > 0 && tab !== 'negative') return withVariation(v, ()=> PROMPT_BUILDERS[tab]());
+  if(v > 0 && !isStaticTab(tab)) return withVariation(v, ()=> PROMPT_BUILDERS[tab]());
   return PROMPT_BUILDERS[tab]();
 }
 function renderVariationChips(){
   // every variation now has its own box, so the V1/V2 chips are no longer needed
   document.getElementById('variationChips').innerHTML = '';
   document.getElementById('btnCopyVariations').style.display = variationCount > 1 ? '' : 'none';
+  document.getElementById('btnCopyVariations2').style.display = variationCount > 1 ? '' : 'none';
 }
 
 let separateMode = false;
-const STACK_TABS = [['combined','Combined Prompt'],['character','Character Prompt'],['typography','Typography Prompt'],['negative','Negative Prompt']];
+const STACK_TABS = [['combined','Combined Prompt'],['character','Character Prompt'],['typography','Typography Prompt'],['negative','Negative Prompt'],['listing','Listing Copy']];
+const isStaticTab = t => t === 'negative' || t === 'listing'; // same text for every variation
 function makeStackItem(title, text){
   const item = document.createElement('div');
   const head = document.createElement('div');
@@ -1522,10 +1709,10 @@ function renderPromptStack(){
   if(variationCount > 1){
     // one box per variation for the selected prompt tab
     const tabLabel = (STACK_TABS.find(t=> t[0]===activePromptTab) || [])[1] || '';
-    const count = activePromptTab === 'negative' ? 1 : variationCount; // negative prompt is the same for every variation
+    const count = isStaticTab(activePromptTab) ? 1 : variationCount; // negative prompt and listing copy are the same for every variation
     for(let i=0;i<count;i++){
       const text = (activePromptTab==='negative' || has) ? getTabText(activePromptTab, i).trim() : '';
-      stack.appendChild(makeStackItem(activePromptTab==='negative' ? tabLabel : 'Variation ' + (i+1) + ' — ' + tabLabel, text));
+      stack.appendChild(makeStackItem(isStaticTab(activePromptTab) ? tabLabel : 'Variation ' + (i+1) + ' — ' + tabLabel, text));
     }
     return;
   }
@@ -1696,14 +1883,18 @@ document.getElementById('variationStyle').addEventListener('change', (e)=>{
   rollVariations();
   updatePromptBox();
 });
-document.getElementById('btnCopyVariations').addEventListener('click', ()=>{
+function copyAllVariations(){
   if(!hasAnySelection()){ showToast('Generate a prompt first'); return; }
   const out = [];
-  for(let i=0;i<variationCount;i++){
+  if(isStaticTab(activePromptTab)){ copyToClipboard(getTabText(activePromptTab, 0).trim()); return; }
+  const nCopy = variationCount;
+  for(let i=0;i<nCopy;i++){
     out.push('===== VARIATION ' + (i+1) + ' =====\n' + getTabText(activePromptTab, i).trim());
   }
   copyToClipboard(out.join('\n\n'));
-});
+}
+document.getElementById('btnCopyVariations').addEventListener('click', copyAllVariations);
+document.getElementById('btnCopyVariations2').addEventListener('click', copyAllVariations);
 renderVariationChips();
 
 function copyToClipboard(text){
